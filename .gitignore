@@ -1,0 +1,23 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/database.local.php
+
+# Runtime data and logs
+storage/logs/*.log
+storage/cache/
+storage/sessions/
+storage/framework/
+
+# User-uploaded/private runtime files
+storage/uploads/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local trash/disabled code
+.trash-disabled-*/

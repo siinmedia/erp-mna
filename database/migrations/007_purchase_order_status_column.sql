@@ -1,0 +1,2 @@
+ALTER TABLE purchase_orders
+  MODIFY COLUMN status VARCHAR(50) NOT NULL DEFAULT 'Draft';

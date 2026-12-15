@@ -1,0 +1,32 @@
+# ==============================================================================
+# ERP MNA - Web Server Configuration (Public Root)
+# ==============================================================================
+
+# 1. Nonaktifkan penjelajahan direktori
+Options -Indexes
+
+# 2. Set charset default UTF-8
+AddDefaultCharset UTF-8
+
+# 3. Blokir akses ke file tersembunyi (.git, .env, .htaccess, dll.)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 4. Blokir akses langsung ke file sensitif/log/sql jika berada di direktori ini
+<FilesMatch "\.(sql|log|ini|sh|bak|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 5. Header Keamanan Web
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 6. Fallback DirectoryIndex
+DirectoryIndex index.php

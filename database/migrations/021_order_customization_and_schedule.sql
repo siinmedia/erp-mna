@@ -1,0 +1,53 @@
+-- 021: Lengkapi detail custom dan jadwal operasional order.
+-- Aman dijalankan ulang; kolom yang sudah tersedia akan dilewati.
+SET @schema_name = DATABASE();
+
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='fulfillment_type')=0, 'ALTER TABLE orders ADD COLUMN fulfillment_type VARCHAR(50) NOT NULL DEFAULT ''Kontainer'' AFTER lead_id', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='customization_type')=0, 'ALTER TABLE orders ADD COLUMN customization_type VARCHAR(20) NOT NULL DEFAULT ''standard'' AFTER fulfillment_type', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_design_file')=0, 'ALTER TABLE orders ADD COLUMN custom_design_file VARCHAR(255) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_design_storage_path')=0, 'ALTER TABLE orders ADD COLUMN custom_design_storage_path VARCHAR(500) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_design_drive_url')=0, 'ALTER TABLE orders ADD COLUMN custom_design_drive_url VARCHAR(1000) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_menu')=0, 'ALTER TABLE orders ADD COLUMN custom_menu VARCHAR(80) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_booth')=0, 'ALTER TABLE orders ADD COLUMN custom_booth VARCHAR(80) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_color')=0, 'ALTER TABLE orders ADD COLUMN custom_color VARCHAR(80) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='custom_color_detail')=0, 'ALTER TABLE orders ADD COLUMN custom_color_detail VARCHAR(190) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='design_version_date')=0, 'ALTER TABLE orders ADD COLUMN design_version_date DATE NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='package_source')=0, 'ALTER TABLE orders ADD COLUMN package_source VARCHAR(40) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='package_date')=0, 'ALTER TABLE orders ADD COLUMN package_date DATE NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='delivery_date')=0, 'ALTER TABLE orders ADD COLUMN delivery_date DATE NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='towing_arrival_time')=0, 'ALTER TABLE orders ADD COLUMN towing_arrival_time TIME NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='vendor_pickup_location')=0, 'ALTER TABLE orders ADD COLUMN vendor_pickup_location TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='vendor_notes')=0, 'ALTER TABLE orders ADD COLUMN vendor_notes TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='logistics_note')=0, 'ALTER TABLE orders ADD COLUMN logistics_note TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='finished_date')=0, 'ALTER TABLE orders ADD COLUMN finished_date DATE NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='complaint')=0, 'ALTER TABLE orders ADD COLUMN complaint TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='complaint_solution')=0, 'ALTER TABLE orders ADD COLUMN complaint_solution TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='complaint_resolved_date')=0, 'ALTER TABLE orders ADD COLUMN complaint_resolved_date DATE NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='goods_change_type')=0, 'ALTER TABLE orders ADD COLUMN goods_change_type VARCHAR(50) NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@schema_name AND table_name='orders' AND column_name='goods_change_note')=0, 'ALTER TABLE orders ADD COLUMN goods_change_note TEXT NULL', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
+
+SET @ddl = IF((SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema=@schema_name AND table_name='orders' AND index_name='idx_orders_delivery_date')=0, 'CREATE INDEX idx_orders_delivery_date ON orders (delivery_date, status)', 'SELECT 1');
+PREPARE erp_stmt FROM @ddl; EXECUTE erp_stmt; DEALLOCATE PREPARE erp_stmt;
